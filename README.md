@@ -1,0 +1,74 @@
+# silentVIP — organization profile and GitHub defaults
+
+Organization profile for silentVIP, with default issue templates and pull request template for every [silentvip-com](https://github.com/silentvip-com) repository without its own.
+
+## Overview
+
+The special `.github` repository of the [silentvip-com](https://github.com/silentvip-com) organization. GitHub reads it in two ways:
+
+- `profile/README.md` is shown on the organization's page at https://github.com/silentvip-com. Edit it to change that page.
+- Files under `.github/` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template and the security policy.
+
+## Features
+
+- Organization profile (`profile/README.md`).
+- Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
+  - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
+  - **Feature** (type Feature), **Epic** and **Initiative**: issue forms (YAML).
+- Issue chooser links (`config.yml`): silentVIP website (https://www.silentvip.com); Urgent help with a trip that's underway (https://www.silentvip.com/travel-support); Report a security vulnerability (https://www.silentvip.com/trust#disclosure). Blank issues are allowed.
+- Default pull request template (`.github/pull_request_template.md`).
+- Organization security policy (`.github/SECURITY.md`), the default for every repository without its own.
+
+## Tech stack
+
+Markdown, Markdown issue templates and GitHub issue-form YAML. No build or runtime.
+
+## Repository structure
+
+```
+profile/README.md                           the organization profile shown on github.com/silentvip-com
+.github/ISSUE_TEMPLATE/bug.md               Bug template (type Bug)
+.github/ISSUE_TEMPLATE/config.yml           issue chooser: blank issues allowed; contact links
+.github/ISSUE_TEMPLATE/decision-needed.md   Decision needed template (type Task)
+.github/ISSUE_TEMPLATE/epic.yml             Epic form (type Epic)
+.github/ISSUE_TEMPLATE/feature.yml          Feature request form (type Feature)
+.github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
+.github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
+.github/SECURITY.md                         organization security policy (the default for every repository)
+.github/pull_request_template.md            default pull request template
+README.md                                   this file
+```
+
+## Getting started
+
+Prerequisites: write access to `silentvip-com/.github` and the GitHub CLI (`gh`) or a browser.
+
+```sh
+gh repo clone silentvip-com/.github
+cd .github
+# edit profile/README.md or a file under .github/, then open a pull request
+```
+
+There is nothing to install or build. No environment variables or secrets.
+
+## Deployment
+
+Changes take effect as soon as they reach `main`: the profile on https://github.com/silentvip-com updates at once, and the default templates apply to every repository without its own. This repository must stay **public** for GitHub to use it and show the profile. A repository with its own `.github/ISSUE_TEMPLATE/` folder or pull request template uses those instead.
+
+## Related repositories
+
+- [All silentvip-com repositories](https://github.com/orgs/silentvip-com/repositories) (the profile describes them).
+- `silentvip-com/.github-private` (private): the members-only organization profile.
+
+## Security
+
+Please do not report a vulnerability in a public issue. Report it privately:
+
+- Email **support@silentvip.com** with the subject "Security". This is the contact published in [www.silentvip.com/.well-known/security.txt](https://www.silentvip.com/.well-known/security.txt).
+- silentVIP's disclosure policy: [www.silentvip.com/trust#disclosure](https://www.silentvip.com/trust#disclosure).
+
+The full policy is [.github/SECURITY.md](.github/SECURITY.md).
+
+## License / ownership
+
+Proprietary — © silentVIP LLC. All rights reserved.
