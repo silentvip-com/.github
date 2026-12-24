@@ -15,11 +15,11 @@ Corporate travel run by people you can name, for companies of about 100 to 1,000
 | silentVIP Discover | The next public experience: an editorial site with interactive product demonstrations. Planned; not built or live yet | repo `silentvip-discover` |
 | Hotels MCP | Hotel rate and corporate code checker (Hyatt, Marriott, Hilton, IHG) as a remote MCP server | `https://mcp.silentvip.com` · repo `hotels` |
 
-All product repositories are private; this one (`.github`, the organisation's shared issue forms, pull request template and security policy) is public.
+All product repositories are private; this one (`.github`, the organisation's shared issue templates, pull request template and security policy) is public.
 
 ## How we work
 
-- **Issues use forms.** New issues start from an issue form — Bug, Feature, Task, Epic or Initiative — which sets the org issue type and the `needs-triage` label. Repositories may add their own forms on top of these defaults.
+- **Issues use templates.** The default issue templates are Bug, Work item, Decision needed, Feature, Epic and Initiative. Each sets the org issue type (Work item and Decision needed are both Tasks); Feature also adds the `needs-triage` label. A repository with its own issue templates uses those instead.
 - **One hierarchy.** Initiative (a portfolio outcome over a quarter or more) > Epic (a shippable body of work) > Feature, Task or Bug, linked as sub-issues. Real blockers are recorded as issue dependencies.
 - **Project boards.** Each product has a project named `silentVIP · <Product>` with Status (Backlog, Ready, In progress, In review, Done), Priority (P0–P3), Size (XS–XL) and two-week iterations. The portfolio board rolls them up.
 - **Pull requests close issues.** Every PR links its issue with `Closes #n` and follows the [pull request template](https://github.com/silentvip-com/.github/blob/main/.github/pull_request_template.md). Merging does not deploy by itself: each repository ships through its own release step (a release script, `npm run deploy` or a store upload), described in its README.
