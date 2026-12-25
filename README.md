@@ -19,6 +19,7 @@ The special `.github` repository of the [silentvip-com](https://github.com/silen
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`.github/SECURITY.md`), the default for every repository without its own.
 - Organization support file (`.github/SUPPORT.md`), linked from every repository's New issue page: issues are for the software; urgent trip help at https://www.silentvip.com/travel-support; everything else at support@silentvip.com; vulnerabilities through the security policy.
+- Repository ruleset (`rulesets/main-no-deletion.json`): `main` cannot be deleted. It blocks nothing else, so force pushes and API merges still work.
 
 ## Tech stack
 
@@ -39,6 +40,7 @@ profile/README.md                           the organization profile shown on gi
 .github/SUPPORT.md                          where to get help: trip support, support email, security (the default for every repository)
 .github/pull_request_template.md            default pull request template
 README.md                                   this file
+rulesets/main-no-deletion.json              repository ruleset: main cannot be deleted (applied with gh api, see Deployment)
 ```
 
 ## Getting started
@@ -56,6 +58,13 @@ There is nothing to install or build. No environment variables or secrets.
 ## Deployment
 
 Changes take effect as soon as they reach `main`: the profile on https://github.com/silentvip-com updates at once, and the default templates apply to every repository without its own. This repository must stay **public** for GitHub to use it and show the profile. A repository with its own `.github/ISSUE_TEMPLATE/` folder or pull request template uses those instead.
+
+Every repository in the organization uses `main` right away, so `main` is protected by the repository ruleset in `rulesets/main-no-deletion.json`. The ruleset only blocks deleting `main`. Force pushes and merges by API still work. It has no bypass actors. GitHub does not read this file by itself, so an admin or the organization's GitHub App applies it (once; use PUT on `rulesets/<id>` after a change):
+
+```sh
+gh api -X POST repos/silentvip-com/.github/rulesets --input rulesets/main-no-deletion.json
+gh api repos/silentvip-com/.github/rulesets   # lists "main: block deletion"
+```
 
 ## Related repositories
 
