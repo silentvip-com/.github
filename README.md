@@ -7,7 +7,7 @@ Organization profile for silentVIP, with default issue templates and pull reques
 The special `.github` repository of the [silentvip-com](https://github.com/silentvip-com) organization. GitHub reads it in two ways:
 
 - `profile/README.md` is shown on the organization's page at https://github.com/silentvip-com. Edit it to change that page.
-- Files under `.github/` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template and the security policy.
+- Files under `.github/` are the **defaults** for every repository in the organization that has no files of its own: issue templates, the pull request template, the security policy and the support file.
 
 ## Features
 
@@ -18,6 +18,7 @@ The special `.github` repository of the [silentvip-com](https://github.com/silen
 - Issue chooser links (`config.yml`): silentVIP website (https://www.silentvip.com); Urgent help with a trip that's underway (https://www.silentvip.com/travel-support); Report a security vulnerability (https://www.silentvip.com/trust#disclosure). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`.github/SECURITY.md`), the default for every repository without its own.
+- Organization support file (`.github/SUPPORT.md`), linked from every repository's New issue page: issues are for the software; urgent trip help at https://www.silentvip.com/travel-support; everything else at support@silentvip.com; vulnerabilities through the security policy.
 
 ## Tech stack
 
@@ -35,6 +36,7 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/initiative.yml       Initiative form (type Initiative)
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/SECURITY.md                         organization security policy (the default for every repository)
+.github/SUPPORT.md                          where to get help: trip support, support email, security (the default for every repository)
 .github/pull_request_template.md            default pull request template
 README.md                                   this file
 ```
