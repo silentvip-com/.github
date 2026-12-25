@@ -8,6 +8,13 @@ body:
       value: |
         Initiatives sit at the top of the hierarchy: **Initiative > Epic > Feature / Task / Bug**. Add the Epics that deliver this outcome as **sub-issues**.
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four plain sentences for a business reader. What we are setting out to do and what will be different when it is done. No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
@@ -49,3 +56,8 @@ body:
     attributes:
       label: Epics
       description: Planned Epics (link them as sub-issues once created).
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: For engineers; a non-technical reader can stop above this box. Where in the system (files, services, tables), evidence and constraints. Never paste passwords, keys or personal details.
