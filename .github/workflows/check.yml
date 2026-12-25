@@ -1,0 +1,43 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  issue-forms:
+    name: Issue forms are valid
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate .github/ISSUE_TEMPLATE
+        run: python3 .github/scripts/check-issue-forms.py .github/ISSUE_TEMPLATE
+
+  links:
+    name: Links work
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --max-retries 4
+            --retry-wait-time 5
+            --timeout 30
+            --accept 200..=299,403,429
+            --exclude '^https://mcp\.silentvip\.com'
+            profile/README.md README.md .github/SECURITY.md .github/ISSUE_TEMPLATE/config.yml
