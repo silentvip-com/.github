@@ -1,6 +1,6 @@
 # Getting help
 
-Issues in [silentvip-com](https://github.com/silentvip-com) repositories are for the software: bugs, feature requests and the work on silentVIP's products. They are not watched around the clock, so please don't use them for help with a trip.
+Issues in [silentvip-com](https://github.com/silentvip-com) repositories are for the software: bugs, feature requests and the work on silentVIP's products. Please don't use them for help with a trip.
 
 ## A trip that's underway
 
