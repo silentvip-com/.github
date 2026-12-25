@@ -8,6 +8,13 @@ body:
       value: |
         An Epic is a shippable outcome, usually a few weeks of work. Add its Features, Tasks and Bugs as **sub-issues**, and add this Epic as a sub-issue of its **Initiative**.
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four plain sentences for a business reader. What this body of work is and what will be different when it ships. No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: outcome
     attributes:
       label: Outcome
@@ -40,3 +47,8 @@ body:
     attributes:
       label: Links
       description: Parent Initiative, designs, docs, dependencies.
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: For engineers; a non-technical reader can stop above this box. Where in the system (files, services, tables), evidence and constraints. Never paste passwords, keys or personal details.

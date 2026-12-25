@@ -5,6 +5,13 @@ type: Feature
 labels: ["needs-triage"]
 body:
   - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Two to four plain sentences for a business reader. What this is and what will be different for people when it is finished. No technical terms.
+    validations:
+      required: true
+  - type: textarea
     id: problem
     attributes:
       label: Problem
@@ -53,3 +60,8 @@ body:
     attributes:
       label: Links and notes
       description: Related issues, docs, designs or customer evidence.
+  - type: textarea
+    id: technical-details
+    attributes:
+      label: Technical details
+      description: For engineers; a non-technical reader can stop above this box. Where in the system (files, services, tables), evidence and constraints. Never paste passwords, keys or personal details.
