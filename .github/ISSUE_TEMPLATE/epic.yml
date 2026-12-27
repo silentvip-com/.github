@@ -1,6 +1,5 @@
 name: Epic
 description: A shippable body of work that groups Features, Tasks and Bugs (add them as sub-issues).
-title: ""
 type: Epic
 labels: [needs-triage]
 body:
