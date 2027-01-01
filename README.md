@@ -40,11 +40,13 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/SECURITY.md                         organization security policy (the default for every repository)
 .github/SUPPORT.md                          where to get help: trip support, support email, security (the default for every repository)
-.github/dependabot.yml                      Dependabot: weekly updates for the pinned GitHub Actions
+.github/dependabot.yml                      Dependabot: weekly updates for the pinned GitHub Actions and PyYAML
 .github/scripts/check-issue-forms.py        validates the issue forms (run by the check workflow)
+.github/scripts/requirements.txt           the check's Python dependency (PyYAML), pinned; updated by Dependabot
 .github/workflows/check.yml                 check workflow: issue forms and links, on pull requests, pushes to main and weekly
 .github/pull_request_template.md            default pull request template
 README.md                                   this file
+.gitignore                                  ignores .venv/, the local virtual environment for the check
 protection/main.json                        branch protection for main: the check workflow's jobs are required (applied with gh api, see Deployment)
 rulesets/main-no-deletion.json              repository ruleset: main cannot be deleted (applied with gh api, see Deployment)
 ```
@@ -59,7 +61,24 @@ cd .github
 # edit profile/README.md or a file under .github/, then open a pull request
 ```
 
-There is nothing to install or build. No environment variables or secrets.
+Nothing to build. No environment variables or secrets.
+
+### Run the issue-form check locally
+
+The check (`.github/scripts/check-issue-forms.py`) needs Python 3.10+ and PyYAML, pinned in `.github/scripts/requirements.txt`. With [uv](https://docs.astral.sh/uv/) installed, one command from the repository root installs nothing globally:
+
+```sh
+uv run --no-project --with-requirements .github/scripts/requirements.txt python3 .github/scripts/check-issue-forms.py
+```
+
+Without uv, in a virtual environment:
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -r .github/scripts/requirements.txt
+.venv/bin/python .github/scripts/check-issue-forms.py
+```
+
+The workflow installs the same pinned PyYAML in a virtual environment before it runs the check.
 
 ## Deployment
 

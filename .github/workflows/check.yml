@@ -25,8 +25,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # PyYAML comes from the pinned requirements file, not from whatever the runner image ships.
+      - name: Install PyYAML
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check -r .github/scripts/requirements.txt
       - name: Validate .github/ISSUE_TEMPLATE
-        run: python3 .github/scripts/check-issue-forms.py .github/ISSUE_TEMPLATE
+        run: '"$RUNNER_TEMP/venv/bin/python" .github/scripts/check-issue-forms.py .github/ISSUE_TEMPLATE'
 
   links:
     name: Links work

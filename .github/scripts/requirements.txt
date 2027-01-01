@@ -1,0 +1,2 @@
+# What check-issue-forms.py needs, pinned so the check runs the same locally and in CI; Dependabot keeps it current.
+PyYAML==6.0.5
