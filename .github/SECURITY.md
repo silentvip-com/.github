@@ -17,7 +17,7 @@ Include what you found, where (product, URL, app version or repository), how to 
 
 ## What to expect
 
-We acknowledge each report within 3 business days, as our published disclosure policy commits, and in any case within 5 business days. We will keep you informed while we investigate and fix it, tell you when it is resolved, and credit you if you wish.
+We acknowledge each report within 3 business days, as our published disclosure policy commits. We will keep you informed while we investigate and fix it, tell you when it is resolved, and credit you if you wish.
 
 ## Bug bounty
 

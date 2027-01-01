@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Check that every issue form and the chooser config in .github/ISSUE_TEMPLATE parse and are well formed.
+"""Check that every issue form, Markdown template and the chooser config in .github/ISSUE_TEMPLATE parse and are well formed.
 
 GitHub silently drops a form with a YAML or schema mistake from the New issue chooser, so this fails loudly instead.
+A Markdown template (*.md) must open with YAML front matter between "---" lines that parses and has name and about.
+Every template's type must be one of the organization's issue types (ISSUE_TYPES below: GitHub ignores a misspelt one
+and creates the issue untyped), and labels must be a list of strings.
 It also fails when a dropdown still offers a "YYYY Qn" quarter that has ended (before the current quarter, UTC), so a
 hand-kept quarter list cannot go stale unnoticed; the workflow runs it weekly for that reason.
 Usage: check-issue-forms.py [directory]   (default .github/ISSUE_TEMPLATE)
@@ -16,6 +19,8 @@ import sys
 import yaml
 
 TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
+# The organization's issue types (Settings, Planning, Issue types). Keep in step when one is added or renamed.
+ISSUE_TYPES = {"Task", "Bug", "Feature", "Initiative", "Epic"}
 QUARTER = re.compile(r"^(\d{4}) Q([1-4])$")
 errors = []
 
@@ -36,7 +41,45 @@ def err(path, msg):
     errors.append(f"{path}: {msg}")
 
 
+def check_common(path, data):
+    if "type" in data and data["type"] not in ISSUE_TYPES:
+        err(path, f"type {data['type']!r} is not an issue type of the organization (expected one of {', '.join(sorted(ISSUE_TYPES))})")
+    if "labels" in data:
+        labels = data["labels"]
+        if not isinstance(labels, list) or not all(isinstance(x, str) and x.strip() for x in labels):
+            err(path, f"'labels' must be a list of non-empty strings, not {labels!r}")
+
+
+def front_matter(path, text):
+    """Return the parsed front matter of a Markdown template, or None after recording why it is unusable."""
+    lines = text.splitlines()
+    if not lines or lines[0].rstrip() != "---":
+        err(path, "does not start with a '---' front matter line")
+        return None
+    end = next((i for i, line in enumerate(lines[1:], 1) if line.rstrip() == "---"), None)
+    if end is None:
+        err(path, "front matter has no closing '---' line")
+        return None
+    try:
+        data = yaml.safe_load("\n".join(lines[1:end]))
+    except yaml.YAMLError as e:
+        err(path, f"front matter does not parse: {e}")
+        return None
+    if not isinstance(data, dict):
+        err(path, "front matter must be a mapping")
+        return None
+    return data
+
+
+def check_markdown(path, data):
+    for key in ("name", "about"):
+        if not data.get(key):
+            err(path, f"front matter is missing required key '{key}'")
+    check_common(path, data)
+
+
 def check_form(path, data):
+    check_common(path, data)
     for key in ("name", "description", "body"):
         if not data.get(key):
             err(path, f"missing required key '{key}'")
@@ -111,11 +154,16 @@ def check_config(path, data):
 
 def main():
     root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ".github/ISSUE_TEMPLATE")
-    files = sorted(list(root.glob("*.yml")) + list(root.glob("*.yaml")))
+    files = sorted(list(root.glob("*.yml")) + list(root.glob("*.yaml")) + list(root.glob("*.md")))
     if not files:
-        print(f"no issue forms found in {root}", file=sys.stderr)
+        print(f"no issue templates found in {root}", file=sys.stderr)
         return 1
     for path in files:
+        if path.suffix == ".md":
+            data = front_matter(path, path.read_text(encoding="utf-8"))
+            if data is not None:
+                check_markdown(path, data)
+            continue
         try:
             data = yaml.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError as e:

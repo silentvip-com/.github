@@ -23,7 +23,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.event.pull_request.number || github.sha }}
+  # The event is part of the group: Monday's scheduled run and a push of the same commit never cancel each other.
+  group: check-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -33,14 +34,18 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # PyYAML comes from the pinned requirements file, not from whatever the runner image ships.
+      - name: Install PyYAML
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check -r .github/scripts/requirements.txt
       - name: Validate .github/ISSUE_TEMPLATE
         env:
           CHECK_TODAY: ${{ inputs.check_today }}
-        run: python3 .github/scripts/check-issue-forms.py .github/ISSUE_TEMPLATE
+        run: '"$RUNNER_TEMP/venv/bin/python" .github/scripts/check-issue-forms.py .github/ISSUE_TEMPLATE'
 
   links:
     name: Links work
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -59,7 +64,8 @@ jobs:
             --accept 200..=299
             --exclude '^https://mcp\.silentvip\.com'
             --exclude '^https?://(www\.)?github\.com'
-            profile/README.md README.md .github/SECURITY.md .github/ISSUE_TEMPLATE/config.yml
+            profile/README.md README.md .github/SECURITY.md .github/SUPPORT.md .github/pull_request_template.md
+            .github/ISSUE_TEMPLATE/*.md .github/ISSUE_TEMPLATE/config.yml
       # github.com links on their own, with the job token so lychee is not rate-limited
       # as an anonymous client; 429 is retried, never accepted.
       - name: Check github.com links
@@ -76,7 +82,8 @@ jobs:
             --accept 200..=299
             --include '^https?://(www\.)?github\.com'
             --exclude '.*'
-            profile/README.md README.md .github/SECURITY.md .github/ISSUE_TEMPLATE/config.yml
+            profile/README.md README.md .github/SECURITY.md .github/SUPPORT.md .github/pull_request_template.md
+            .github/ISSUE_TEMPLATE/*.md .github/ISSUE_TEMPLATE/config.yml
 
   # GitHub emails only whoever last changed the cron line about a failed scheduled run, and here that is a bot, so a red
   # Monday run would reach nobody. Open one issue for it, or comment on the open one, so it reaches the triage queue.
