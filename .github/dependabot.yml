@@ -5,3 +5,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # Keeps PyYAML in .github/scripts/requirements.txt (used by check-issue-forms.py) up to date.
+  - package-ecosystem: pip
+    directory: /.github/scripts
+    schedule:
+      interval: weekly
