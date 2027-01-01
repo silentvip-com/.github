@@ -21,6 +21,7 @@ The special `.github` repository of the [silentvip-com](https://github.com/silen
 - Organization security policy (`.github/SECURITY.md`), the default for every repository without its own.
 - Organization support file (`.github/SUPPORT.md`), linked from every repository's New issue page: issues are for the software; urgent trip help at https://www.silentvip.com/travel-support; everything else at support@silentvip.com; vulnerabilities through the security policy.
 - Repository ruleset (`rulesets/main-no-deletion.json`): `main` cannot be deleted. It blocks nothing else, so force pushes and API merges still work.
+- Branch protection for `main` (`protection/main.json`): both jobs of the `check` workflow, **Issue forms are valid** and **Links work**, must pass before anything merges to `main`. Strict is off, so a branch need not be up to date with `main`.
 
 ## Tech stack
 
@@ -44,6 +45,7 @@ profile/README.md                           the organization profile shown on gi
 .github/workflows/check.yml                 check workflow: issue forms and links, on pull requests, pushes to main and weekly
 .github/pull_request_template.md            default pull request template
 README.md                                   this file
+protection/main.json                        branch protection for main: the check workflow's jobs are required (applied with gh api, see Deployment)
 rulesets/main-no-deletion.json              repository ruleset: main cannot be deleted (applied with gh api, see Deployment)
 ```
 
@@ -68,6 +70,13 @@ Every repository in the organization uses `main` right away, so `main` is protec
 ```sh
 gh api -X POST repos/silentvip-com/.github/rulesets --input rulesets/main-no-deletion.json
 gh api repos/silentvip-com/.github/rulesets   # lists "main: block deletion"
+```
+
+A broken issue form or link on `main` reaches every repository in the organization at once, so `main`'s branch protection in `protection/main.json` requires both jobs of `.github/workflows/check.yml` by the names they show on a pull request: **Issue forms are valid** and **Links work**. Strict is off; every other setting matches what `main` already had. GitHub does not read this file by itself either, so an admin or the organization's GitHub App applies it, again after renaming or adding a job in `check.yml`:
+
+```sh
+gh api -X PUT repos/silentvip-com/.github/branches/main/protection --input protection/main.json
+gh api repos/silentvip-com/.github/branches/main/protection -q '.required_status_checks.contexts'   # ["Issue forms are valid","Links work"]
 ```
 
 ## Related repositories
