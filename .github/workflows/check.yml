@@ -14,7 +14,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: check-${{ github.event.pull_request.number || github.sha }}
+  # The event is part of the group: Monday's scheduled run and a push of the same commit never cancel each other.
+  group: check-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -29,7 +30,6 @@ jobs:
 
   links:
     name: Links work
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
