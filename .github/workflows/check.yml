@@ -4,6 +4,10 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Weekly, so a public link that breaks between changes is still noticed.
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Validate .github/ISSUE_TEMPLATE
         run: python3 .github/scripts/check-issue-forms.py .github/ISSUE_TEMPLATE
 
@@ -27,9 +31,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Check external links
-        uses: lycheeverse/lychee-action@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # No status other than 2xx passes: a 403 or 429 is a failure, not a skip.
+      - name: Check external links (other than github.com)
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           fail: true
           args: >-
@@ -38,6 +43,24 @@ jobs:
             --max-retries 4
             --retry-wait-time 5
             --timeout 30
-            --accept 200..=299,403,429
+            --accept 200..=299
             --exclude '^https://mcp\.silentvip\.com'
+            --exclude '^https?://(www\.)?github\.com'
+            profile/README.md README.md .github/SECURITY.md .github/ISSUE_TEMPLATE/config.yml
+      # github.com links on their own, with the job token so lychee is not rate-limited
+      # as an anonymous client; 429 is retried, never accepted.
+      - name: Check github.com links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          token: ${{ github.token }}
+          args: >-
+            --no-progress
+            --scheme https --scheme http
+            --max-retries 6
+            --retry-wait-time 10
+            --timeout 30
+            --accept 200..=299
+            --include '^https?://(www\.)?github\.com'
+            --exclude '.*'
             profile/README.md README.md .github/SECURITY.md .github/ISSUE_TEMPLATE/config.yml
