@@ -2,15 +2,34 @@
 """Check that every issue form and the chooser config in .github/ISSUE_TEMPLATE parse and are well formed.
 
 GitHub silently drops a form with a YAML or schema mistake from the New issue chooser, so this fails loudly instead.
+It also fails when a dropdown still offers a "YYYY Qn" quarter that has ended (before the current quarter, UTC), so a
+hand-kept quarter list cannot go stale unnoticed; the workflow runs it weekly for that reason.
 Usage: check-issue-forms.py [directory]   (default .github/ISSUE_TEMPLATE)
+Set CHECK_TODAY=YYYY-MM-DD to check as of another date.
 """
+import datetime
+import os
 import pathlib
+import re
 import sys
 
 import yaml
 
 TYPES = {"markdown", "textarea", "input", "dropdown", "checkboxes"}
+QUARTER = re.compile(r"^(\d{4}) Q([1-4])$")
 errors = []
+
+
+def today():
+    given = os.environ.get("CHECK_TODAY")
+    if given:
+        return datetime.date.fromisoformat(given)
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
+def current_quarter():
+    d = today()
+    return (d.year, (d.month - 1) // 3 + 1)
 
 
 def err(path, msg):
@@ -64,6 +83,12 @@ def check_form(path, data):
                 err(path, f"{where} ({item_id}) needs a non-empty attributes.options list")
             elif kind == "dropdown" and len(set(map(str, opts))) != len(opts):
                 err(path, f"{where} ({item_id}) has duplicate options")
+            if isinstance(opts, list):
+                now = current_quarter()
+                for opt in opts:
+                    m = QUARTER.match(str(opt).strip())
+                    if m and (int(m[1]), int(m[2])) < now:
+                        err(path, f"{where} ({item_id}) offers {opt}, which has ended (current quarter {now[0]} Q{now[1]})")
 
 
 def check_config(path, data):
