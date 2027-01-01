@@ -48,7 +48,8 @@ jobs:
             --accept 200..=299
             --exclude '^https://mcp\.silentvip\.com'
             --exclude '^https?://(www\.)?github\.com'
-            profile/README.md README.md .github/SECURITY.md .github/ISSUE_TEMPLATE/config.yml
+            profile/README.md README.md .github/SECURITY.md .github/SUPPORT.md .github/pull_request_template.md
+            .github/ISSUE_TEMPLATE/*.md .github/ISSUE_TEMPLATE/config.yml
       # github.com links on their own, with the job token so lychee is not rate-limited
       # as an anonymous client; 429 is retried, never accepted.
       - name: Check github.com links
@@ -65,4 +66,5 @@ jobs:
             --accept 200..=299
             --include '^https?://(www\.)?github\.com'
             --exclude '.*'
-            profile/README.md README.md .github/SECURITY.md .github/ISSUE_TEMPLATE/config.yml
+            profile/README.md README.md .github/SECURITY.md .github/SUPPORT.md .github/pull_request_template.md
+            .github/ISSUE_TEMPLATE/*.md .github/ISSUE_TEMPLATE/config.yml
