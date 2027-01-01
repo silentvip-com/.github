@@ -15,7 +15,7 @@ The special `.github` repository of the [silentvip-com](https://github.com/silen
 - Default issue templates, each setting an organization issue type (Initiative > Epic > Feature / Task / Bug):
   - **Bug** (type Bug), **Work item** and **Decision needed** (type Task): Markdown templates.
   - **Feature** (type Feature), **Epic** (type Epic) and **Initiative** (type Initiative): issue forms (YAML).
-  - Only **Feature** adds a label (`needs-triage`).
+  - Every template adds the `needs-triage` label; blank issues start with no label.
 - Issue chooser links (`config.yml`): silentVIP website (https://www.silentvip.com); Urgent help with a trip that's underway (https://www.silentvip.com/travel-support); Report a security vulnerability (https://www.silentvip.com/trust#disclosure). Blank issues are allowed.
 - Default pull request template (`.github/pull_request_template.md`).
 - Organization security policy (`.github/SECURITY.md`), the default for every repository without its own.
