@@ -40,6 +40,9 @@ profile/README.md                           the organization profile shown on gi
 .github/ISSUE_TEMPLATE/work-item.md         Work item template (type Task)
 .github/SECURITY.md                         organization security policy (the default for every repository)
 .github/SUPPORT.md                          where to get help: trip support, support email, security (the default for every repository)
+.github/dependabot.yml                      Dependabot: weekly updates for the pinned GitHub Actions
+.github/scripts/check-issue-forms.py        validates the issue forms (run by the check workflow)
+.github/workflows/check.yml                 check workflow: issue forms and links, on pull requests, pushes to main and weekly
 .github/pull_request_template.md            default pull request template
 README.md                                   this file
 protection/main.json                        branch protection for main: the check workflow's jobs are required (applied with gh api, see Deployment)
